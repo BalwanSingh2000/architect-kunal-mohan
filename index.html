@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Architect Kunal Mohan | Delhi NCR</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@0;1&family=Manrope:wght@500&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#302d26;font:500 15px Manrope,Arial,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;background:none;border:none}header,nav,footer,.bar,.logo{display:flex;align-items:center;justify-content:space-between}header{position:absolute;top:0;width:91%;left:4.5%;color:white;z-index:3;padding:25px 0;border-bottom:1px solid #ffffff55;font-size:13px}nav{gap:2.5vw}nav a:hover,nav .active{border-bottom:1px solid}.logo{gap:10px;text-transform:uppercase;letter-spacing:2px;font-size:10px}.logo b{display:block;font-size:15px}.pill{display:inline-block;border:1px solid;border-radius:40px;padding:14px 24px;font-size:13px}.pill:hover,.selected{background:#302d26;color:white}.light,header .pill:hover{background:#fffdf6;color:#302d26;border:none}.hero{position:relative;height:100svh;min-height:610px;background:#36352e center/cover;color:white}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100e0a80,transparent 80%),linear-gradient(#10131688,transparent 35%,#14110922 58%,#100e0bbd)}.copy{position:absolute;bottom:19%;left:6%}small{font-size:11px;letter-spacing:.17em;text-transform:uppercase}.copy small:before{content:"";display:inline-block;width:40px;border-top:1px solid;vertical-align:middle;margin-right:16px}h1,h2,h3,.caption,footer a{font:400 5vw/1.1 'Bodoni Moda',Georgia,serif;letter-spacing:-.05em;margin:22px 0 36px}h1{font-size:min(9vw,15vh);line-height:1}.bar{position:absolute;bottom:5%;left:6%;right:6%;gap:12px}.bar button{border:1px solid #fff9;border-radius:50%;width:48px;height:48px;font-size:22px}.bar button:hover{background:white;color:black}.caption{font-size:23px;margin:0 16px 0 auto;text-align:right}.caption small{display:block;font:10px Manrope,Arial;letter-spacing:2px;margin-bottom:5px}.track{width:12vw;display:inline-block;height:2px;background:#fff5;margin:0 12px;vertical-align:middle}.track i{display:block;width:33.33%;border-top:2px solid}.inner{height:73svh;min-height:480px}.inner h1{font-size:7vw}.inner .copy{bottom:6%}section,footer{padding:6vw}.grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw}.grid img{width:100%;aspect-ratio:1.38;object-fit:cover;transition:.3s}.grid img:hover{filter:brightness(.82)}h3,footer a{font-size:clamp(26px,2.8vw,52px);margin:20px 0 10px}p{max-width:55ch;line-height:1.8}.lab{background:#eae6dc}.lab button{margin:4px}.lab a{text-decoration:underline}footer{background:#292922;color:white}#menu{display:none}canvas{display:block;touch-action:none}#view{margin-top:20px}dialog{padding:0;border:0;background:none}dialog img{display:block;max-width:90vw;max-height:85vh}dialog::backdrop{background:#000d}dialog button{position:absolute;right:0;background:white;padding:12px;font-size:20px}
+@media(max-width:960px){nav{display:none}nav.open{display:flex;position:absolute;top:100%;background:#292922;width:100%;flex-direction:column;padding:30px;gap:24px}#menu{display:block;margin-left:10px}header .pill{margin-left:auto}.logo svg{width:44px}.logo b{font-size:11px}.logo{font-size:8px;gap:5px}.pill{padding:12px 15px}header .pill{font-size:11px;padding:10px}.copy{bottom:22%}h1{font-size:15vw}.inner h1{font-size:12vw}.caption{display:none}.bar button:first-of-type{margin-left:auto}small{font-size:9px;letter-spacing:.1em}.copy small:before{width:18px;margin-right:8px}.grid{grid-template-columns:1fr;gap:30px}h2{font-size:9vw}section{padding:56px 6vw}footer{flex-direction:column;gap:15px}.hero{background-position:56% center}}
+</style>
+<header><a class="logo" href="#home"><svg width="65" viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 44L23 3V44M11 27H23L47 3M23 26L44 44V4L60 30L76 4V44"/></svg><span>Architect<b>Kunal Mohan</b></span></a><nav><a href="#home">Home</a><a href="#architecture">Architecture & Interiors</a><a href="#modular">Modular Living</a><a href="#studio">Studio</a></nav><a class="pill" href="#contact">Get in touch　↗</a><button id="menu">Menu</button></header>
+<main></main><footer>Delhi NCR, India<a href="#contact">Start a project ↗</a><small>© Architect Kunal Mohan</small></footer>
+<dialog onclick="this.close()"><button aria-label="Close">×</button><img alt="Design reference"></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+const photos='1613490493576-7fde63acd811 1600210492486-724fe5c67fb0 1556912172-45b7abe8b7e1 1558997519-83ea9252edf8 1600607687920-4e2a09cf159d 1600047509807-ba8f99d2cdde 1600566753086-00f18fb6b3ea 1600607687939-ce8a6c25118c 1600585154340-be6161a56a0c 1600607688969-a5bfcd646154 1600607687644-c7171b42498f 1600607688960-e095ff83135c'.split(' ')
+const img=n=>'https://images.unsplash.com/photo-'+photos[n-1]+'?w=2000&q=85'
+const $=s=>document.querySelector(s)
+const slides=[[9,'Architecture','The courtyard house','architecture'],[5,'Interiors','The open plan','architecture'],[3,'Modular living','The island kitchen','modular']]
+const pages={architecture:[12,'Architecture','& Interiors'],modular:[3,'Kitchens','& Wardrobes'],studio:[7,'The studio','in Delhi NCR']}
+let i=0,clean=()=>{},generation=0
+$('#menu').onclick=()=>$('nav').classList.toggle('open')
+function slide(d){
+i=(i+d+3)%3
+const [n,type,title,url]=slides[i]
+$('.hero').style.backgroundImage='url('+img(n)+')'
+$('.copy a').href='#'+url
+$('.copy a').textContent='Explore '+type.toLowerCase()+'　 ↗'
+$('.bar div').innerHTML='0'+(i+1)+'<span class="track"><i style="margin-left:'+i*100/3+'%"></i></span>03'
+$('.caption').innerHTML='<small>Design study / 0'+(i+1)+'</small>'+title
+}
+function grid(items){return '<div class="grid">'+items.map(([n,t,p,url])=>'<a href="'+(url?'#'+url:img(n))+'" '+(url?'':'class="photo"')+'><img loading="lazy" src="'+img(n)+'" alt="'+t+'"><h3>'+t+' ↗</h3><p>'+p+'</p></a>').join('')+'</div>'}
+function render(){
+generation++;clean();$('nav').classList.remove('open')
+let key=location.hash.slice(1),p=key==='contact'?'studio':Object.hasOwn(pages,key)?key:'home'
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+p))
+let html=''
+if(p==='home'){
+html='<div class="hero"><div class="copy"><small>Architecture · Interiors · Modular Living</small><h1>Spaces to<br><em>live in.</em></h1><a class="pill light"></a></div><div class="bar"><div></div><span class="caption"></span><button aria-label="Previous" onclick="slide(-1)">←</button><button aria-label="Next" onclick="slide(1)">→</button></div></div><section><small>Architect Kunal Mohan · Delhi NCR</small><h2>From the first plan to<br>the <em>final detail.</em></h2>'+grid([[5,'Architecture & Interiors','Homes shaped around light, privacy and movement.','architecture'],[4,'Modular Living','Kitchens and wardrobes planned around what you use every day.','modular']])+'</section>'
+}else{
+let [n,t,e]=pages[p]
+html='<div class="hero inner" style="background-image:url('+img(n)+')"><div class="copy"><small>Architect Kunal Mohan · Delhi NCR</small><h1>'+t+'<br><em>'+e+'</em></h1></div></div>'
+if(p==='studio')html+='<section class="grid"><div><small>Architect Kunal Mohan</small><h2>How we work</h2></div><div><h3>01 / The brief</h3><p>Tell us about your site, budget and routines. Where do you take your morning tea? How many people cook together?</p><h3>02 / The plan</h3><p>We explore layouts and three-dimensional views to see how rooms connect and where daylight falls.</p><h3>03 / The details</h3><p>We refine finishes, lighting, hardware and cabinetry around the agreed layout.</p></div></section><section class="lab" id="contact"><small>Project enquiries</small><h2>Get in touch</h2><p>For homes, interiors and modular installations across Delhi NCR.</p><p>Design preview · Online enquiries are disabled.</p></section>'
+else{
+let m=p==='modular'
+html+='<section><small>Design references</small><h2>'+(m?'Everything within reach':'Light and landscape')+'</h2>'+grid(m?[[3,'Modular kitchens','Deep drawers keep cookware close to the hob.'],[4,'Fitted wardrobes','Plan hanging space and shelves around your collection.']]:[[10,'A garden at the centre','A mature tree anchors the plan.'],[1,'A shaded terrace','An overhang shelters the seating below.'],[5,'An open dining room','An open stair draws light through the home.'],[2,'A quiet corner','Warm timber and low seating create a reading nook.'],[8,'A shared living space','A timber wall combines storage and display.'],[11,'A restful bedroom','Pale curtains soften the light.']])+'</section><section class="lab"><small>Interactive 3D</small><h2>'+(m?'Explore finishes':'Furniture studies')+'</h2>'+(m?['Kitchen','Wardrobe']:['Sofa','Chair']).map(x=>'<button class="pill model">'+x+'</button>').join('')+'<div id="view"></div><div id="options"></div>'+(m?'':'<p>Eric Chadwick for Wayfair LLC · <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa">Sofa</a> © 2021 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Chair © 2020 CC0</p>')+'</section>'
+}}
+$('main').innerHTML=html
+if(p==='home')slide(0)
+document.querySelectorAll('.photo').forEach(a=>a.onclick=ev=>{ev.preventDefault();$('dialog img').src=a.href;$('dialog').showModal()})
+document.querySelectorAll('.model').forEach(b=>b.onclick=()=>show(b.textContent))
+scrollTo(0,0);if(key==='contact')$('#contact').scrollIntoView()
+}
+onhashchange=render;render()
+</script>
+<script>
+async function show(name){
+const id=++generation,host=$('#view');clean();host.textContent='Loading 3D…';$('#options').innerHTML=''
+try{
+const [T,{OrbitControls},{GLTFLoader},{RoomEnvironment}]=await Promise.all(['three','three/addons/controls/OrbitControls.js','three/addons/loaders/GLTFLoader.js','three/addons/environments/RoomEnvironment.js'].map(x=>import(x)))
+let obj=new T.Group(),finish=new T.MeshStandardMaterial({color:0x95654a})
+const kitchen=name==='Kitchen',cab=kitchen||name==='Wardrobe'
+if(!cab){
+let file=name==='Chair'?'SheenChair':'GlamVelvetSofa'
+obj=(await new GLTFLoader().loadAsync('https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/'+file+'/glTF-Binary/'+file+'.glb')).scene
+}else{
+function box(x,y,z,w,h,d,c){let mesh=new T.Mesh(new T.BoxGeometry(w,h,d),c?new T.MeshStandardMaterial({color:c}):finish);mesh.position.set(x,y,z);obj.add(mesh)}
+let h=kitchen?.84:2.32
+box(0,h/2,0,3,h,.58,0x262321)
+for(let j=0;j<6;j++){
+let x=j*.5-1.25
+box(x,h/2+.04,.31,.493,h-.09,.04)
+box(x+(j%2?-.2:.2),kitchen?.74:1.1,.36,.014,kitchen?.12:.62,.028,0xb29154)
+if(kitchen)box(x,1.93,0,.493,.82,.4)}
+if(kitchen){
+box(0,.88,0,3.08,.08,.73,0xf5eee2);box(0,1.22,-.27,3,.6,.03,0xf5eee2)
+box(.75,.93,0,.78,.02,.49,0x262321);box(-.8,.93,0,.58,.021,.38,0x757575)
+box(-.8,1.09,-.21,.035,.34,.035,0xb29154);box(-.8,1.25,-.095,.035,.035,.25,0xb29154)
+box(0,.43,1.5,1.65,.86,.68);box(0,.9,1.5,1.84,.08,.87,0xf5eee2)
+}}
+if(id!==generation)return
+const r=new T.WebGLRenderer({antialias:true}),s=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.01,80),ctl=new OrbitControls(cam,r.domElement)
+host.replaceChildren(r.domElement);s.background=new T.Color(0xe7e3dc)
+const pm=new T.PMREMGenerator(r),env=pm.fromScene(new RoomEnvironment());s.environment=env.texture;pm.dispose()
+r.toneMapping=T.ACESFilmicToneMapping
+let b=new T.Box3().setFromObject(obj),scale=3.65/b.getSize(new T.Vector3()).length(),wrap=new T.Group()
+wrap.add(obj);wrap.scale.setScalar(scale);wrap.position.copy(b.getCenter(new T.Vector3())).multiplyScalar(-scale);s.add(wrap)
+const draw=()=>r.render(s,cam)
+ctl.enablePan=false;ctl.maxPolarAngle=Math.PI*.49;ctl.minDistance=2;ctl.maxDistance=15;ctl.addEventListener('change',draw)
+function resize(){let w=host.clientWidth,h=Math.min(500,w);r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(2.6,1.6,5);ctl.update();draw()}
+resize();addEventListener('resize',resize)
+clean=()=>{removeEventListener('resize',resize);ctl.dispose();env.dispose();r.dispose();r.domElement.remove()}
+$('#options').innerHTML='<p>Drag to rotate · Pinch or scroll to zoom</p>'
+if(cab)for(let [label,c] of Object.entries({Walnut:0x95654a,Olive:0x707354,Sand:0xdccdb7})){let btn=document.createElement('button');btn.className='pill';btn.textContent=label;btn.onclick=()=>{finish.color.set(c);draw()};$('#options').append(btn)}
+}catch{if(id===generation)host.textContent='3D unavailable. Check your connection and WebGL support.'}
+}
+</script></html>
