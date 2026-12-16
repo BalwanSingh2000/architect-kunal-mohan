@@ -1,0 +1,8 @@
+{
+  "name": "kunal-hero3d",
+  "private": true,
+  "scripts": {
+    "build": "esbuild hero3d.src.js --bundle --minify --format=esm --target=es2019 --outfile=../assets/js/hero3d.bundle.js"
+  },
+  "devDependencies": { "esbuild": "^0.24.0", "three": "0.160.0" }
+}
